@@ -1,0 +1,22 @@
+# One row = one account snapshot per week (founders' X/LinkedIn, company X/LinkedIn/YouTube).
+# Path: data/social/accounts.csv (append-only)
+name: social_accounts
+columns:
+  - {name: week, type: week, required: true}
+  - {name: collected_utc, type: datetime, required: true}
+  - {name: brand, type: brand, required: true}
+  - {name: platform, type: enum, required: true, values: [x, linkedin, youtube]}
+  - {name: account_type, type: enum, required: true, values: [founder, company]}
+  - {name: person, type: str}
+  - {name: handle, type: str, required: true}
+  - {name: url, type: str, required: true}
+  - {name: followers, type: int}
+  - {name: following, type: int}
+  - {name: total_posts, type: int}
+  - {name: total_views, type: int}
+  - {name: status, type: enum, required: true, values: [COLLECTED, PARTIAL, NOT_COLLECTED]}
+  - {name: method, type: enum, required: true, values: [youtube-api, browser-logged-out, manual, none]}
+  - {name: notes, type: str}
+row_rules:
+  - "status == NOT_COLLECTED requires notes"
+unique: [week, brand, platform, handle]

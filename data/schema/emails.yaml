@@ -1,0 +1,23 @@
+# One row = one marketing email a tracked brand sent to the tracking inbox.
+# Path: data/emails/<brand>.csv  (append-only, deduped on message_id)
+name: emails
+columns:
+  - {name: brand, type: brand, required: true}
+  - {name: message_id, type: str, required: true}
+  - {name: received_utc, type: datetime, required: true}
+  - {name: week, type: week, required: true}
+  - {name: from_address, type: str, required: true}
+  - {name: from_name, type: str}
+  - {name: subject, type: str, required: true}
+  - {name: preheader, type: str}
+  - {name: email_type, type: enum, required: true, values: [promo, nurture, newsletter, onboarding, transactional, other]}
+  - {name: offer_summary, type: str}
+  - {name: prices, type: str}            # " | " separated, e.g. $190
+  - {name: discount_codes, type: str}
+  - {name: cta_urls, type: str}          # " | " separated, tracking params kept
+  - {name: utm_sources, type: str}
+  - {name: topics, type: str}            # " | " separated keyword tags
+  - {name: word_count, type: int}
+  - {name: esp, type: str}               # email service provider, e.g. Mailchimp
+  - {name: gmail_url, type: str}
+unique: [message_id]

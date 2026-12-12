@@ -1,0 +1,51 @@
+# Tracked brands and the entities (competitors) they are measured against.
+# Add a brand: add an entry under `brands`, any new competitors under `entities`,
+# and a prompt file at config/prompts/<brand id>.yaml.
+
+entities:
+  empirical-health:
+    name: Empirical Health
+    domain: empirical.health
+    aliases: ["Empirical Health", "empirical.health"]
+  function-health:
+    name: Function Health
+    domain: functionhealth.com
+    aliases: ["Function Health", "functionhealth.com"]
+  superpower:
+    name: Superpower
+    domain: superpower.com
+    aliases: ["Superpower", "superpower.com"]
+    case_sensitive: true   # "superpower" is also a common word
+  insidetracker:
+    name: InsideTracker
+    domain: insidetracker.com
+    aliases: ["InsideTracker", "Inside Tracker", "insidetracker.com"]
+
+brands:
+  - id: empirical-health          # also the entity id of the brand itself
+    competitors: [function-health, superpower, insidetracker]
+    email_senders: ["empirical.health"]   # Gmail from: domains
+    site_urls:
+      - https://www.empirical.health/
+      - https://www.empirical.health/faq
+      - https://www.empirical.health/product/comprehensive-health-panel
+      - https://www.empirical.health/blog/apob-vs-lpa-test/
+    founders:                              # public content audit (X + LinkedIn)
+      - name: Brandon Ballinger
+        role: Founder/CEO
+        x: bballinger
+        linkedin: https://www.linkedin.com/in/brandonballinger/
+      - name: Raquel Rodriguez Martinez, MD
+        role: Co-founder
+        x: ""                                # none found
+        linkedin: https://www.linkedin.com/in/raquel-rodriguez-martinez/
+    company_social:
+      x: EmpiricalHLTH
+      linkedin: https://www.linkedin.com/company/empiricalhealth/
+      youtube: "@EmpiricalHealth"            # handle; collector resolves the channel id
+      facebook: https://www.facebook.com/EmpiricalHLTH
+    ads:                                     # what to search in each ad library
+      google_domain: empirical.health        # adstransparency.google.com ?domain=
+      meta_query: "Empirical Health"         # Meta Ad Library exact phrase, all countries
+      linkedin_advertiser: "Empirical Health"
+    active: true

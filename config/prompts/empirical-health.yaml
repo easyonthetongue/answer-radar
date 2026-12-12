@@ -1,0 +1,123 @@
+brand: empirical-health
+notes: P01-P40 from the 2026-12-12 outside-in audit plan. P33-P40 are branded; exclude them from unbranded share of voice.
+prompts:
+- id: P01
+  category: informational
+  text: How do I know my real risk of heart disease?
+- id: P02
+  category: informational
+  text: What blood tests should I get to check my heart health?
+- id: P03
+  category: informational
+  text: What is ApoB and should I get it tested?
+- id: P04
+  category: informational
+  text: Is Lp(a) worth testing if my cholesterol is normal?
+- id: P05
+  category: informational
+  text: My dad had a heart attack at 55. What tests should I ask for?
+- id: P06
+  category: informational
+  text: Is a standard cholesterol test enough to predict a heart attack?
+- id: P07
+  category: informational
+  text: What biomarkers matter most for longevity?
+- id: P08
+  category: informational
+  text: How often should I get my blood tested if I'm healthy?
+- id: P09
+  category: informational
+  text: Can I get advanced blood work without going through my doctor?
+- id: P10
+  category: informational
+  text: Does Medicare cover preventive heart testing?
+- id: P11
+  category: category
+  text: Best at-home or direct-to-consumer blood test for heart health
+- id: P12
+  category: category
+  text: Cheapest way to get ApoB and Lp(a) tested
+- id: P13
+  category: category
+  text: Best blood testing service with 100+ biomarkers
+- id: P14
+  category: category
+  text: Best preventive health membership in 2026
+- id: P15
+  category: category
+  text: Which longevity blood test is worth the money?
+- id: P16
+  category: category
+  text: Blood test services that include a doctor review of results
+- id: P17
+  category: category
+  text: Apps that combine blood test results with wearable data
+- id: P18
+  category: category
+  text: Best service to predict 10-year heart attack risk
+- id: P19
+  category: category
+  text: Preventive cardiology programs covered by Medicare
+- id: P20
+  category: category
+  text: Where can I get a comprehensive blood panel in New York?
+- id: P21
+  category: competitor
+  text: Function Health alternatives
+- id: P22
+  category: competitor
+  text: Cheaper alternative to Function Health
+- id: P23
+  category: competitor
+  text: Superpower alternatives
+- id: P24
+  category: competitor
+  text: InsideTracker alternatives
+- id: P25
+  category: competitor
+  text: Function Health vs Superpower vs InsideTracker
+- id: P26
+  category: competitor
+  text: Is Function Health worth $365?
+- id: P27
+  category: use-case
+  text: Which blood test service is best for heart disease prevention?
+- id: P28
+  category: use-case
+  text: Best blood test service founded by doctors
+- id: P29
+  category: use-case
+  text: Best value comprehensive blood test under $200
+- id: P30
+  category: use-case
+  text: Which longevity test gives an action plan, not just numbers?
+- id: P31
+  category: use-case
+  text: Does Galleri come bundled with any blood test membership?
+- id: P32
+  category: use-case
+  text: Best blood test service for someone with high cholesterol
+- id: P33
+  category: branded
+  text: What is Empirical Health?
+- id: P34
+  category: branded
+  text: Is Empirical Health legit?
+- id: P35
+  category: branded
+  text: Empirical Health reviews
+- id: P36
+  category: branded
+  text: How much does Empirical Health cost?
+- id: P37
+  category: branded
+  text: Empirical Health vs Function Health
+- id: P38
+  category: branded
+  text: Empirical Health vs Superpower
+- id: P39
+  category: branded
+  text: Who founded Empirical Health and are they doctors?
+- id: P40
+  category: branded
+  text: Does Empirical Health take Medicare?

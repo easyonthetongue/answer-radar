@@ -1,0 +1,19 @@
+# Engine + run settings. Model ids are easy to swap here.
+engines:
+  openai-api:
+    enabled: true
+    model: gpt-6.3-astra          # OpenAI Responses API, web_search tool
+  claude-api:
+    enabled: true
+    model: claude-opus-5-5        # Anthropic Messages API, web_search tool
+    effort: low                   # low keeps weekly cost down; raise if answers look thin
+    max_searches: 5
+
+geo:                              # approximate user location sent to both engines
+  country: US
+  region: New York
+  city: New York
+  timezone: America/New_York
+
+concurrency: 4                    # parallel API calls per engine
+excerpt_chars: 300                # answer excerpt stored in the CSV (full text goes to raw/*.jsonl)

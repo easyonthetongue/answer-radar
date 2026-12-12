@@ -1,0 +1,12 @@
+# One row = one check on one URL. Path: data/site-checks/<YYYY-Www>/<brand>.csv
+name: site_checks
+columns:
+  - {name: week, type: week, required: true}
+  - {name: run_date_utc, type: datetime, required: true}
+  - {name: brand, type: brand, required: true}
+  - {name: url, type: str, required: true}
+  - {name: check, type: str, required: true}
+  - {name: value, type: str}
+  - {name: status, type: enum, required: true, values: [pass, warn, fail, info]}
+  - {name: notes, type: str}
+unique: [week, brand, url, check]

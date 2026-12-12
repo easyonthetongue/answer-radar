@@ -1,0 +1,30 @@
+# One row per ad library check per platform per week. A check that found ads adds one row per ad (ad_id set);
+# a check that found none is ONE row with ads_found = 0, so "no ads" is recorded, not assumed.
+# Path: data/ads/<brand>.csv (append-only)
+name: ads
+columns:
+  - {name: week, type: week, required: true}
+  - {name: checked_utc, type: datetime, required: true}
+  - {name: brand, type: brand, required: true}
+  - {name: platform, type: enum, required: true, values: [google, meta, linkedin]}
+  - {name: library_query, type: str, required: true}   # exactly what was searched
+  - {name: library_url, type: str, required: true}
+  - {name: status, type: enum, required: true, values: [CHECKED, NOT_COLLECTED]}
+  - {name: ads_found, type: int}
+  - {name: ad_id, type: str}
+  - {name: ad_url, type: str}
+  - {name: advertiser, type: str}
+  - {name: format, type: str}
+  - {name: first_seen, type: date}
+  - {name: last_seen, type: date}
+  - {name: active, type: enum, values: [Y, N, '']}
+  - {name: headline, type: str}
+  - {name: body, type: str}
+  - {name: cta, type: str}
+  - {name: landing_url, type: str}
+  - {name: offer, type: str}
+  - {name: method, type: enum, required: true, values: [browser-logged-out, browser-signed-in, api, manual]}
+  - {name: notes, type: str}
+row_rules:
+  - "status == NOT_COLLECTED requires notes"
+unique: [week, brand, platform, library_query, ad_id]

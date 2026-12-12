@@ -1,0 +1,32 @@
+# One row = one prompt run on one engine for one brand in one ISO week.
+# Path: data/ai-answers/<YYYY-Www>/<brand>.csv   (full answers: data/ai-answers/<YYYY-Www>/raw/<brand>.jsonl)
+name: ai_answers
+columns:
+  - {name: week, type: week, required: true}
+  - {name: run_date_utc, type: datetime, required: true}
+  - {name: brand, type: brand, required: true}
+  - {name: engine, type: enum, required: true,
+     values: [openai-api, claude-api, chatgpt-web, gemini-web, google-aio, perplexity-web, grok-web]}
+  - {name: model, type: str}
+  - {name: source, type: enum, required: true, values: [pipeline, grok-agent-baseline]}
+  - {name: prompt_id, type: str, required: true, pattern: '^P\d{2,3}$'}
+  - {name: prompt_category, type: enum, required: true, values: [informational, category, competitor, use-case, branded]}
+  - {name: prompt_text, type: str, required: true}
+  - {name: geo, type: str}
+  - {name: status, type: enum, required: true, values: [OK, NOT_RUN, EXCLUDED, ERROR]}
+  - {name: not_run_reason, type: str}
+  - {name: brand_mentioned, type: enum, values: [Y, N, '']}
+  - {name: brand_position, type: int}          # rank of first mention among tracked entities, 1 = first
+  - {name: entities_mentioned, type: str}      # tracked entity ids in order of first mention, " | " separated
+  - {name: other_brands, type: str}            # untracked brand names (baseline only; free text)
+  - {name: brand_cited, type: enum, values: [Y, N, '']}
+  - {name: cited_urls, type: str}              # " | " separated
+  - {name: cited_domains, type: str}           # " | " separated, www. stripped
+  - {name: sentiment, type: str}
+  - {name: answer_excerpt, type: str}
+  - {name: notes, type: str}
+row_rules:
+  - "status == OK requires brand_mentioned in (Y, N)"
+  - "status in (NOT_RUN, EXCLUDED, ERROR) requires not_run_reason"
+  - "brand_mentioned == Y requires brand_position"
+unique: [week, brand, engine, prompt_id]

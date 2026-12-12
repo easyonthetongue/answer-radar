@@ -1,0 +1,22 @@
+# One row = one post/video seen on a tracked account. Engagement is as of collected_utc.
+# Path: data/social/posts.csv (append-only; a later sighting of the same post adds a new row with a newer collected_utc)
+name: social_posts
+columns:
+  - {name: collected_utc, type: datetime, required: true}
+  - {name: week, type: week, required: true}          # week collected
+  - {name: brand, type: brand, required: true}
+  - {name: platform, type: enum, required: true, values: [x, linkedin, youtube]}
+  - {name: account_type, type: enum, required: true, values: [founder, company]}
+  - {name: handle, type: str, required: true}
+  - {name: post_url, type: str}                        # blank when the platform hid the permalink
+  - {name: posted_date, type: date}                    # blank when unknown
+  - {name: format, type: enum, required: true, values: [text, image, video, short, link, article, repost]}
+  - {name: text, type: str, required: true}            # title or first 280 chars
+  - {name: topics, type: str}
+  - {name: replies, type: int}
+  - {name: reposts, type: int}
+  - {name: likes, type: int}
+  - {name: views, type: int}
+  - {name: method, type: enum, required: true, values: [youtube-api, browser-logged-out, manual]}
+  - {name: notes, type: str}
+unique: [collected_utc, platform, handle, post_url, text]
