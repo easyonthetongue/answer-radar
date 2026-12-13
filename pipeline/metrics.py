@@ -1,4 +1,4 @@
-"""Metric definitions shared by the dashboard and the weekly report. Change a definition here, once."""
+"""Metric definitions shared by the site (web/build.py) and the weekly report. Change a definition here, once."""
 from __future__ import annotations
 
 import sys

@@ -1,6 +1,7 @@
 # Answer Radar: notes for Claude
 
-Weekly SEO/AEO tracker for ~20 brands. CSVs in git are the database; the Streamlit dashboard reads them.
+Weekly SEO/AEO tracker for ~20 brands. CSVs in git are the database; `web/build.py` turns them into a static
+site on GitHub Pages (public).
 Owner: N. N likes short bullets and plain sentences.
 
 ## Layout
@@ -11,7 +12,9 @@ Owner: N. N likes short bullets and plain sentences.
 - `data/schema/*.yaml`: the contract for every CSV. Change a schema first, then the writer, then run `validate.py`.
 - `pipeline/`: `run_prompts.py`, `check_sites.py`, `collect_emails.py`, `collect_social.py`, `make_report.py`,
   `validate.py`, `metrics.py` (all metric definitions), `import_baseline.py` (one-off), `common.py`.
-- `dashboard/app.py` (router) + `dashboard/pages/*.py`; look and feel in `dashboard/ui.py`.
+- `web/build.py` (one function per page, listed in `PAGES`) writes `_site/<brand>/<week>/<page>.html`;
+  look and feel in `web/theme.py`. `.github/workflows/site.yml` builds and deploys it to GitHub Pages.
+  The site is public: everything in `data/` ends up on the web.
 
 ## Rules
 - Never invent data. Anything not collected gets a row with status NOT_COLLECTED / NOT_RUN and a reason.
@@ -45,6 +48,6 @@ built-in browser, **logged out** where possible, and appends rows to `data/socia
 YouTube is automatic (`collect_social.py`, YouTube Data API key).
 
 ## Commands
-- Dashboard: `streamlit run dashboard/app.py`
+- Dashboard: `python web/build.py && python -m http.server -d _site` (http://localhost:8000)
 - Smoke test one brand: `python pipeline/run_prompts.py --brand empirical-health --limit 3`
 - Add a brand: entity + brand entry in `brands.yaml`, a prompt file, then run the pipeline with `--brand`.

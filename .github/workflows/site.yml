@@ -1,0 +1,49 @@
+name: site
+
+# Builds the static dashboard from data/ and publishes it to GitHub Pages.
+# The weekly bot's push can't trigger a push workflow (GITHUB_TOKEN), so this also runs after "weekly" finishes.
+on:
+  push:
+    paths: ["data/**", "config/**", "web/**", "pipeline/metrics.py", "pipeline/common.py", ".github/workflows/site.yml"]
+  workflow_run:
+    workflows: [weekly]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}   # workflow_run: pick up the data the weekly run just pushed
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python pipeline/validate.py
+      - run: python web/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

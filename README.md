@@ -11,12 +11,18 @@ Weekly tracking of how AI answer engines talk about a set of brands, plus what t
 
 Brand #1 is Empirical Health, seeded with the 2026-12-12 outside-in audit (week 2026-W50, baseline from web UIs).
 
+**Dashboard:** https://easyonthetongue.github.io/answer-radar/ (public). A static site built from the CSVs in `data/`
+and published to GitHub Pages by `.github/workflows/site.yml` after every weekly run and every push that changes data.
+
 ## Run locally
 ```bash
 pip install -r requirements.txt
-streamlit run dashboard/app.py          # dashboard, reads data/
 python pipeline/validate.py             # schema check for every CSV
+python web/build.py                     # dashboard: static HTML in _site/
+python -m http.server -d _site          # view it at http://localhost:8000
 ```
+
+One-time setup for the public dashboard: repo **Settings → Pages → Source: GitHub Actions**.
 
 ## Weekly run
 `.github/workflows/weekly.yml` runs Mondays 11:00 UTC (and on demand). Add these repo secrets:
